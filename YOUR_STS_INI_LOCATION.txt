@@ -1,0 +1,39 @@
+===========================================
+YOUR STS INSTALLATION LOCATION
+===========================================
+
+STS Installation Directory:
+C:\Users\goura\Videos\Downloads\sts-4.24.0.RELEASE\
+
+sts.ini File Location:
+C:\Users\goura\Videos\Downloads\sts-4.24.0.RELEASE\sts.ini
+
+OR (if different name):
+C:\Users\goura\Videos\Downloads\sts-4.24.0.RELEASE\SpringToolSuite4.ini
+
+===========================================
+HOW TO EDIT IT:
+===========================================
+
+Step 1: Close STS (if it's running)
+Step 2: Navigate to: C:\Users\goura\Videos\Downloads\sts-4.24.0.RELEASE\
+Step 3: Find file: sts.ini (or SpringToolSuite4.ini)
+Step 4: Right-click → Open with → Notepad
+Step 5: Find the line: -vmargs
+Step 6: Add this line BEFORE -vmargs:
+        -javaagent:lombok.jar
+Step 7: Save the file (Ctrl + S)
+Step 8: Close Notepad
+Step 9: Start STS again
+
+===========================================
+IMPORTANT NOTES:
+===========================================
+
+1. Make a backup of sts.ini before editing
+2. The -javaagent:lombok.jar line MUST be BEFORE -vmargs
+3. If lombok.jar is in a different location, use full path:
+   -javaagent:C:\lombok\lombok.jar
+4. Use Notepad (NOT Word or WordPad) to edit
+
+===========================================

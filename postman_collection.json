@@ -1,0 +1,219 @@
+{
+	"info": {
+		"_postman_id": "text-classification-api-collection",
+		"name": "Text Classification API",
+		"description": "Collection for testing the AI-Assisted Text Classification API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"health"
+					]
+				},
+				"description": "Check if the service is running"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Complaint",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"text\": \"I have a problem with my order. The item arrived damaged and is not working properly. This is completely unacceptable and I want a refund immediately.\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Classify a complaint text"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"text\": \"How do I return an item? What is your return policy and how long do I have to return it?\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Classify a query/question text"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Feedback",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"text\": \"I really enjoyed using your service. The customer support was excellent and the delivery was super fast. I would definitely recommend this to others!\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Classify a feedback/review text"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Other",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"text\": \"The weather is nice today. I went for a walk in the park and saw many birds.\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Classify a text that doesn't fit other categories"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Validation Error (Empty Text)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"text\": \"\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Test validation error with empty text"
+			},
+			"response": []
+		},
+		{
+			"name": "Classify - Validation Error (Missing Field)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/classify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"classify"
+					]
+				},
+				"description": "Test validation error with missing text field"
+			},
+			"response": []
+		}
+	]
+}
+
